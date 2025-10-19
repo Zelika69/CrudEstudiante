@@ -13,18 +13,20 @@ class CursoEstudianteRequest extends FormRequest
     }
 
     public function rules(): array
-    {
-        return [
-            'estudiante_id' => [
-                'required',
-                'exists:estudiantes,id',
-                Rule::unique('curso_estudiantes')->where(function ($query) {
+{
+    return [
+        'estudiante_id' => [
+            'required',
+            'exists:estudiantes,id',
+            Rule::unique('curso_estudiantes')
+                ->where(function ($query) {
                     return $query->where('curso_id', $this->curso_id);
-                }),
-            ],
-            'curso_id' => 'required|exists:cursos,id',
-        ];
-    }
+                })
+                ->ignore($this->curso_estudiante), // Ignora el registro actual
+        ],
+        'curso_id' => 'required|exists:cursos,id',
+    ];
+}
 
     public function messages(): array
     {
